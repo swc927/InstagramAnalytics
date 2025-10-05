@@ -1,0 +1,27 @@
+[
+  {
+    "creation_timestamp": 1690890000,
+    "like_count": 42,
+    "comment_count": 5
+  },
+  {
+    "creation_timestamp": 1690933200,
+    "like_count": 15,
+    "comment_count": 2
+  },
+  {
+    "creation_timestamp": 1691019600,
+    "like_count": 60,
+    "comment_count": 8
+  },
+  {
+    "creation_timestamp": 1691106000,
+    "like_count": 22,
+    "comment_count": 1
+  },
+  {
+    "creation_timestamp": 1691192400,
+    "like_count": 75,
+    "comment_count": 9
+  }
+]

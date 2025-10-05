@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram Analytics by SWC</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <header class="header_wrap">
+    <div class="brand_title">Instagram Analytics <span class="brand_by">by SWC</span></div>
+    <nav class="top_nav">
+      <a class="nav_link" href="#uploader">Upload</a>
+      <a class="nav_link" href="#summary">Summary</a>
+      <a class="nav_link" href="#charts">Charts</a>
+      <a class="nav_link" href="#followers">Followers</a>
+      <a class="nav_link" href="#about">About</a>
+    </nav>
+  </header>
+
+  <main class="main_wrap">
+    <section id="uploader" class="panel glass">
+      <h2 class="section_title">Bring your Instagram data</h2>
+      <p class="muted">For full privacy, everything runs in your browser. Nothing is uploaded.</p>
+      <div class="uploader_row">
+        <label class="file_label">
+          <input id="file_input" class="file_input" type="file" accept=".json" multiple>
+          <span>Select one or more JSON files</span>
+        </label>
+        <label class="file_label">
+          <input id="dir_input" class="file_input" type="file" webkitdirectory directory multiple>
+          <span>Select your extracted folder</span>
+        </label>
+        <button id="load_sample_btn" class="btn_glow">Load sample data</button>
+      </div>
+      <div class="helper_links">
+        <p>Where to get your data: <a href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener">Instagram data download</a>. After downloading, extract the zip and select the folder or the JSON files here.</p>
+      </div>
+      <div id="load_status" class="status"></div>
+    </section>
+
+    <section id="summary" class="panel glass">
+      <h2 class="section_title">Summary</h2>
+      <div class="cards_grid">
+        <div class="card_glow">
+          <div class="card_label">Total posts</div>
+          <div id="stat_posts" class="card_value">0</div>
+        </div>
+        <div class="card_glow">
+          <div class="card_label">Total likes on posts</div>
+          <div id="stat_likes" class="card_value">0</div>
+        </div>
+        <div class="card_glow">
+          <div class="card_label">Total comments on posts</div>
+          <div id="stat_comments" class="card_value">0</div>
+        </div>
+        <div class="card_glow">
+          <div class="card_label">Followers</div>
+          <div id="stat_followers" class="card_value">0</div>
+        </div>
+        <div class="card_glow">
+          <div class="card_label">Following</div>
+          <div id="stat_following" class="card_value">0</div>
+        </div>
+        <div class="card_glow">
+          <div class="card_label">Not following back</div>
+          <div id="stat_not_back" class="card_value">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="charts" class="panel glass">
+      <h2 class="section_title">Posting and interaction insights</h2>
+      <div class="charts_grid">
+        <div class="chart_box">
+          <h3 class="chart_title">Best posting hours by average engagement</h3>
+          <canvas id="chart_hours"></canvas>
+        </div>
+        <div class="chart_box">
+          <h3 class="chart_title">Best posting days by average engagement</h3>
+          <canvas id="chart_days"></canvas>
+        </div>
+        <div class="chart_box">
+          <h3 class="chart_title">Your interaction hours</h3>
+          <canvas id="chart_interaction"></canvas>
+        </div>
+      </div>
+      <div id="top_slots" class="top_slots"></div>
+    </section>
+
+    <section id="followers" class="panel glass">
+      <h2 class="section_title">Follow relationships</h2>
+      <div class="tabs_row">
+        <button class="tab_btn" data-tab="not_back_tab">Accounts not following you back</button>
+        <button class="tab_btn" data-tab="you_not_back_tab">Accounts you do not follow back</button>
+      </div>
+      <div id="not_back_tab" class="table_wrap">
+        <table id="table_not_back" class="table_list">
+          <thead>
+            <tr>
+              <th>Username</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="you_not_back_tab" class="table_wrap hidden">
+        <table id="table_you_not_back" class="table_list">
+          <thead>
+            <tr>
+              <th>Username</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="about" class="panel glass">
+      <h2 class="section_title">About</h2>
+      <p>InstaGlow Analytics by SWC gives you a privacy friendly view of your Instagram data. Upload your downloaded JSON files and get instant insights.</p>
+      <ul class="about_points">
+        <li>No cookies and no storage. Everything is in memory.</li>
+        <li>Works with your official data export.</li>
+        <li>Sharing is optional. You stay in control.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer_wrap">
+    <p>Built with care. Glow responsibly.</p>
+  </footer>
+</body>
+
+</html>
