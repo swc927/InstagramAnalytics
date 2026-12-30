@@ -294,7 +294,8 @@ function renderAll() {
 
 function fillTable(sel, arr) {
   const tbody = qs(sel);
-  tbody.innerHTML = arr.map(u => `<tr><td>${u}</td></tr>`).join("");
+  tbody.replaceChildren();
+  for (const username of arr) tbody.insertRow().insertCell().textContent = username;
 }
 
 function rankIndexes(values) {

@@ -55,3 +55,7 @@ git push -u origin main
 ## License
 
 MIT
+
+## Tool update
+
+Render imported account names as plain text so unusual characters cannot change the table.
